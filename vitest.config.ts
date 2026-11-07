@@ -9,7 +9,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**'],
-      // The two `'use client'` components are browser-only: they call React
+      // The `'use client'` components are browser-only: they call React
       // hooks, so they cannot run under `environment: 'node'` and this repo
       // carries no DOM or testing-library stack to run them under. Counting
       // them measured the absence of a test harness rather than the code, and
@@ -20,6 +20,7 @@ export default defineConfig({
         'src/**/*.d.ts',
         'src/nextra-client.tsx',
         'src/nextra-render-client.tsx',
+        'src/nextra-fold-client.tsx',
       ],
       reporter: ['text-summary'],
       // Floor ~2 pts below the 2026-08-06 baseline of the measured surface —

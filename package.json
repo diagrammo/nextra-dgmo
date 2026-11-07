@@ -54,6 +54,11 @@
       "import": "./dist/nextra-render-client.js",
       "default": "./dist/nextra-render-client.js"
     },
+    "./client-fold": {
+      "types": "./dist/nextra-fold-client.d.ts",
+      "import": "./dist/nextra-fold-client.js",
+      "default": "./dist/nextra-fold-client.js"
+    },
     "./client.css": "./dist/client.css"
   },
   "files": [
@@ -67,7 +72,7 @@
   },
   "scripts": {
     "build": "tsup && node scripts/build-css.mjs",
-    "postbuild": "test -f dist/client.css && test -f dist/nextra-client.js && test -f dist/nextra-render-client.js",
+    "postbuild": "test -f dist/client.css && test -f dist/nextra-client.js && test -f dist/nextra-render-client.js && test -f dist/nextra-fold-client.js",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "pretest": "pnpm build",

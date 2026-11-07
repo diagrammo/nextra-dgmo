@@ -34,6 +34,7 @@ export default defineConfig([
     entry: {
       'nextra-client': 'src/nextra-client.tsx',
       'nextra-render-client': 'src/nextra-render-client.tsx',
+      'nextra-fold-client': 'src/nextra-fold-client.tsx',
     },
     format: ['esm'],
     // Use the build-only tsconfig (rootDir: ./src, no tests/) so tsc's

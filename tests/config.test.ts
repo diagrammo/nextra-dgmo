@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import remarkDgmo from 'remark-dgmo';
 import { withDgmo, resetRenderClientNotice } from '../src/config.ts';
 
@@ -135,5 +136,46 @@ describe('refresh: render notice', () => {
     withDgmo({}, { dgmo: { liveLink: { refresh: 'render' } } });
     expect(info).toHaveBeenCalledOnce();
     info.mockRestore();
+  });
+});
+
+/**
+ * Folding is opt-in. Default: nothing fold-related is forced on and the
+ * default client bundle never names the fold entry. `fold: true`: the option
+ * reaches remark-dgmo and the opt-in component loads the fold entry.
+ */
+describe('fold', () => {
+  beforeEach(() => {
+    resetRenderClientNotice();
+  });
+
+  it('does not set fold by default and says nothing', () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    const plugins = remarkPlugins(withDgmo()) as unknown[];
+    expect(pluginOpts(plugins[0])).not.toHaveProperty('fold');
+    expect(info).not.toHaveBeenCalled();
+    info.mockRestore();
+  });
+
+  it('forwards fold: true to remark-dgmo and names the component once', () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    const plugins = remarkPlugins(
+      withDgmo({}, { dgmo: { fold: true } })
+    ) as unknown[];
+    withDgmo({}, { dgmo: { fold: true } });
+    expect(pluginOpts(plugins[0])).toEqual({ mdx: true, fold: true });
+    expect(info).toHaveBeenCalledOnce();
+    const message = String(info.mock.calls[0]?.[0]);
+    expect(message).toContain('DgmoFoldClient');
+    expect(message).toContain('nextra-dgmo/client-fold');
+    info.mockRestore();
+  });
+
+  it('loads the fold entry only from the opt-in component, not the default client', () => {
+    const dist = (f: string) =>
+      readFileSync(new URL(`../dist/${f}`, import.meta.url), 'utf8');
+    expect(dist('nextra-fold-client.js')).toMatch(/import\(/);
+    expect(dist('nextra-client.js')).not.toContain('client-fold');
+    expect(dist('nextra-render-client.js')).not.toContain('client-fold');
   });
 });

@@ -202,6 +202,24 @@ Set the option without mounting the component and your build says so, once, nami
 
 ⚠️ If your site sets a Content-Security-Policy it must allow `connect-src https://api.diagrammo.app`, or the baked diagram renders and simply never updates.
 
+## Folding in the page
+
+`fold: true` lets readers collapse and expand a foldable diagram in the page. It is off by default; a site that does not turn it on ships exactly what it did before. It takes two steps that are really one decision.
+
+```js
+// next.config.mjs
+const withNextra = nextra(withDgmo({}, { dgmo: { fold: true } }));
+```
+
+```tsx
+// app/layout.tsx — beside <DgmoClient />
+import { DgmoFoldClient } from 'nextra-dgmo/client-fold';
+```
+
+Set the option without mounting the component and your build says so, once. With fold off, a folded thing still shows its collapse bar but no toggle looks clickable.
+
+Cost: the fold script loads dgmo's renderer on first fold, so readers who never fold download none of it, but the bundler emits the renderer's chunks into the build output. Measured on astro-dgmo's fixture 2026-11-07: about 2 KB more eager JS gzipped, 197 JS chunks instead of 3.
+
 ## How CSS is delivered
 
 `nextra-dgmo/client.css` is the shipped stylesheet. It's the same three visibility rules + sizing + showcase chrome as upstream `remark-dgmo/client.css`, but the dark-mode selector is rewritten from `[data-theme="dark"]` to `html.dark` — the attribute Nextra's `next-themes` integration uses by default.

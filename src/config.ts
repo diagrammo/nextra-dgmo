@@ -71,6 +71,7 @@ export function withDgmo(
   // accepts. The user can still override via `options.dgmo.mdx = false`.
   const dgmoOptions: DgmoOptions = { mdx: true, ...options.dgmo };
   noticeRenderClientRequired(dgmoOptions);
+  noticeFoldClientRequired(dgmoOptions);
   const remarkInstance: RemarkPlugin = [remarkDgmo, dgmoOptions];
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -131,9 +132,25 @@ function noticeRenderClientRequired(dgmoOptions: DgmoOptions): void {
   );
 }
 
-/** Test seam: reset the once-per-process notice. */
+let foldNoticed = false;
+
+/**
+ * Same silence, same fix as the render notice: `fold: true` makes remark-dgmo
+ * emit the toggle buttons, but only `<DgmoFoldClient />` makes them work.
+ * Test seam: `resetRenderClientNotice()` resets this too.
+ */
+function noticeFoldClientRequired(dgmoOptions: DgmoOptions): void {
+  if (foldNoticed || dgmoOptions.fold !== true) return;
+  foldNoticed = true;
+  console.info(
+    '[nextra-dgmo] Folding is on. Mount `<DgmoFoldClient />` from `nextra-dgmo/client-fold` in app/layout.tsx, beside `<DgmoClient />` — without it a folded diagram shows its collapse bar but nothing responds to a click.'
+  );
+}
+
+/** Test seam: reset the once-per-process notices. */
 export function resetRenderClientNotice(): void {
   noticed = false;
+  foldNoticed = false;
 }
 
 function isDgmoEntry(entry: unknown): boolean {
