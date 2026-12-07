@@ -19,3 +19,13 @@ minimumReleaseAgeExclude:
   - 'fumadocs-dgmo'
   - 'nextra-dgmo'
   - 'vitepress-dgmo'
+
+# Moved here from package.json#pnpm for pnpm 12 (#2788); pnpm 10.28.1 reads these too.
+overrides:
+  zod: 4.1.12
+
+# pnpm 12 prep (#2788): exact version exempt from `no-downgrade`, never a name. undici-types
+# 6.21.0 is the last 6.x (@types/node 22 line); newer majors exist, so nothing newer fits.
+# Transitive. Probed 2026-12-07 with pnpm 12.26.0. Drop once nothing resolves it.
+trustPolicyExclude:
+  - 'undici-types@6.21.0'

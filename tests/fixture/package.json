@@ -24,11 +24,6 @@
     "@types/react-dom": "^19.0.0",
     "typescript": "^6.0.2"
   },
-  "pnpm": {
-    "overrides": {
-      "zod": "4.1.12"
-    }
-  },
   "engines": {
     "node": ">=20.6"
   }
