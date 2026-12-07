@@ -29,3 +29,10 @@ overrides:
 # Transitive. Probed 2026-12-07 with pnpm 12.26.0. Drop once nothing resolves it.
 trustPolicyExclude:
   - 'undici-types@6.21.0'
+
+# pnpm >=11 fails an install on any unreviewed dependency build script
+# (strictDepBuilds, ERR_PNPM_IGNORED_BUILDS). pnpm 10 never ran these here
+# (it ignores builds unless allowed), so each is reviewed and denied rather
+# than newly allowed: behaviour is unchanged. diagrammo/diagrammo#2789.
+allowBuilds:
+  sharp: false
