@@ -45,6 +45,25 @@ describe('workflow action pins', () => {
     expect(unpinned).toEqual([]);
   });
 
+  // The majors that run on Node 24 or later (diagrammo/diagrammo#2805). An
+  // older pin is still a valid SHA, so only this catches a step back.
+  it.each([
+    ['actions/checkout', 7],
+    ['actions/setup-node', 7],
+    ['actions/upload-pages-artifact', 5],
+    ['actions/deploy-pages', 5],
+    ['softprops/action-gh-release', 3],
+  ])('pins %s at major %i or later', (action, minimum) => {
+    const found = uses.filter(({ text }) => text.includes(`${action}@`));
+    expect(found.length).toBeGreaterThan(0);
+    const older = found
+      .filter(
+        ({ text }) => !(Number(/#\s*v(\d+)\./.exec(text)?.[1]) >= minimum)
+      )
+      .map(({ file, line, text }) => `${file}:${line} ${text.trim()}`);
+    expect(older).toEqual([]);
+  });
+
   it('has Dependabot keep the github-actions pins current', () => {
     const config = readFileSync(resolve(github, 'dependabot.yml'), 'utf8');
     expect(config).toMatch(/package-ecosystem:\s*['"]?github-actions['"]?/);
