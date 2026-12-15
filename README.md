@@ -163,7 +163,7 @@ See the [`remark-dgmo` README](https://github.com/diagrammo/remark-dgmo) for the
 
 ## <img src="https://diagrammo.app/icons/live-link.svg" width="20" height="20" alt=""> Live links: when a diagram changes after you build
 
-A **live link** is a diagram somebody shows on the web from the [Diagrammo app](https://diagrammo.app). The app marks it with an amber globe <img src="https://diagrammo.app/icons/live-link.svg" width="14" height="14" alt="amber globe">. Put its link in a fence and your page draws the diagram as its author last saved it — each time your site builds.
+A **live link** is the address of a diagram you show on the web. It always draws your latest version. The [Diagrammo app](https://diagrammo.app) marks it with an amber globe <img src="https://diagrammo.app/icons/live-link.svg" width="14" height="14" alt="amber globe">. Put the link in a live-link fence and your page draws the diagram as its author last saved it — each time your site builds.
 
 **Get the link in the app** ([see where in the app](https://diagrammo.app/docs/live-links/#getting-the-link)) — either route copies it to your clipboard:
 
