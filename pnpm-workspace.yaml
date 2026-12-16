@@ -52,10 +52,8 @@ minimumReleaseAgeExclude:
 # NEWEST release of an older line that a newer line (with different trust signals) has
 # overtaken, so no newer version in range exists to move to. All transitive unless noted.
 # Drop an entry once nothing resolves it.
-#   chokidar 4.0.3          last 4.x, published 2024-12-18; 5.x and 6.x exist
 #   undici-types 6.21.0     last 6.x (@types/node 22 line); newer majors exist
 trustPolicyExclude:
-  - 'chokidar@4.0.3'
   - 'undici-types@6.21.0'
 
 # pnpm >=11 fails an install on any unreviewed dependency build script

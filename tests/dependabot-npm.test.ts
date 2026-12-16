@@ -46,6 +46,30 @@ describe('Dependabot npm version updates', () => {
     expect(types.sort()).toEqual(['minor', 'patch']);
   });
 
+  // TypeScript 7 ships no JavaScript compiler API, which tsup's declaration
+  // bundler loads, so the build fails on it (diagrammo/diagrammo#2761).
+  // @types/node follows the node 22 line this package is built on: a newer
+  // one types APIs a supported node does not have (diagrammo/diagrammo#3078).
+  it('never proposes a major the build or the node floor cannot take', () => {
+    const ignores = (name: string, range: string) =>
+      new RegExp(
+        `- dependency-name: ['"]${name}['"]\\s*\\n\\s*versions: \\['${range}'\\]`
+      ).test(npmEntry());
+    expect(ignores('typescript', '>=7\\.0\\.0'), 'typescript').toBe(true);
+    expect(ignores('@types/node', '>=23\\.0\\.0'), '@types/node').toBe(true);
+  });
+
+  // knip 6.49+ pulls an oxc-parser whose native binary dies with SIGILL on a
+  // CPU without AVX2, and the pre-push gate runs knip on one
+  // (diagrammo/diagrammo#3078).
+  it('holds knip at an exact version and never proposes a newer one', () => {
+    const pkg = JSON.parse(read('package.json')) as {
+      devDependencies: Record<string, string>;
+    };
+    expect(pkg.devDependencies['knip']).toBe('6.48.0');
+    expect(npmEntry()).toMatch(/^\s*- dependency-name: ['"]knip['"]\s*$/m);
+  });
+
   it('merges that group only after the lockfile age check', () => {
     const wf = read('.github/workflows/dependabot-automerge.yml');
     expect(wf).toContain('npm-minor-patch group');

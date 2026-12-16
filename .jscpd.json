@@ -1,5 +1,5 @@
 {
-  "format": ["typescript", "typescriptreact"],
+  "format": ["typescript", "tsx"],
   "minLines": 10,
   "minTokens": 75,
   "threshold": 5,
