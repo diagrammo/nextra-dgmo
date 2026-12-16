@@ -40,6 +40,36 @@ const [intro, showcase] = await Promise.all([
   get(RAW),
 ]);
 
+// MDX reads inline HTML in `.mdx` as JSX, and React throws on a `style` string,
+// so each one in a tag becomes the object form. Code fences and code spans are
+// left as written: a reader sees those.
+const camel = (prop) =>
+  prop.startsWith('--')
+    ? prop
+    : prop
+        .toLowerCase()
+        .replace(/^-ms-/, 'ms-')
+        .replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const styleObject = (css) =>
+  Object.fromEntries(
+    css
+      .split(';')
+      .map((decl) => decl.split(/:(.*)/s))
+      .filter(([, value]) => value?.trim())
+      .map(([prop, value]) => [camel(prop.trim()), value.trim()])
+  );
+const jsxStyles = (markdown) =>
+  markdown.replace(
+    /(^```[\s\S]*?^```|`[^`\n]*`)|<[a-zA-Z][^<>]*>/gm,
+    (match, code) =>
+      code ??
+      match.replace(
+        /\sstyle=(?:"([^"]*)"|'([^']*)')/g,
+        (_, double, single) =>
+          ` style={${JSON.stringify(styleObject(double ?? single))}}`
+      )
+  );
+
 const page = readFileSync(pagePath, 'utf8');
 const fm = page.match(/^---\n[\s\S]*?\n---\n/);
 if (!fm) {
@@ -70,7 +100,7 @@ body = body.replace(/<!--[\s\S]*?-->/g, '');
 // HTML comment added there later would otherwise break this build and no other.
 const head = intro.replace(/<!--[\s\S]*?-->/g, '').trim();
 
-writeFileSync(pagePath, `${fm[0]}\n${head}\n\n${body}`);
+writeFileSync(pagePath, `${fm[0]}\n${jsxStyles(`${head}\n\n${body}`)}`);
 console.log(
   `composed ${head.length} bytes of live-link intro + ${body.length} bytes of showcase into ${pagePath}`
 );
