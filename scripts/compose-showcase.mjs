@@ -52,15 +52,20 @@ const camel = (prop) =>
         .replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 const styleObject = (css) =>
   Object.fromEntries(
-    css
-      .split(';')
+    // A `;` inside quotes or `url(…)` does not end a declaration.
+    (css.match(/(?:"[^"]*"|'[^']*'|\([^)]*\)|[^;])+/g) ?? [])
       .map((decl) => decl.split(/:(.*)/s))
       .filter(([, value]) => value?.trim())
       .map(([prop, value]) => [camel(prop.trim()), value.trim()])
   );
+// Group 1 is code: a backtick fence, a tilde fence, or a code span. A fence
+// closes on its own marker at that length or longer, so a ```` block may hold
+// ``` lines; an unclosed one runs to the end. Anything else matched is a tag.
+const CODE_OR_TAG =
+  /(^[ \t]*(`{3,})[^`\n]*$[\s\S]*?(?:^[ \t]*\2`*[ \t]*$|(?![\s\S]))|^[ \t]*(~{3,}).*$[\s\S]*?(?:^[ \t]*\3~*[ \t]*$|(?![\s\S]))|(`+)[^\n]*?\4)|<[a-zA-Z][^<>]*>/gm;
 const jsxStyles = (markdown) =>
   markdown.replace(
-    /(^```[\s\S]*?^```|`[^`\n]*`)|<[a-zA-Z][^<>]*>/gm,
+    CODE_OR_TAG,
     (match, code) =>
       code ??
       match.replace(

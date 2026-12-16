@@ -31,6 +31,27 @@ describe('compose-showcase', () => {
         '```html',
         '<i style="color:red">kept</i>',
         '```',
+        '',
+        // A longer fence holds shorter ones, as live-links.md writes them.
+        '````md',
+        '```',
+        '<i style="color:red">nested</i>',
+        '```',
+        '````',
+        '',
+        '- item',
+        '',
+        '  ```html',
+        '  <i style="color:red">indented</i>',
+        '  ```',
+        '',
+        '~~~html',
+        '<i style="color:red">tilde</i>',
+        '~~~',
+        '',
+        'Or ``<b style="color:red">`` with two ticks.',
+        '',
+        `<i style="background:url(data:image/png;base64,AA);content:';'">semi</i>`,
       ].join('\n')
     );
     writeFileSync(target, '---\ntitle: x\n---\n');
@@ -57,5 +78,15 @@ describe('compose-showcase', () => {
   it('leaves code spans and fences as written', () => {
     expect(page).toContain('`<b style="color:red">`');
     expect(page).toContain('<i style="color:red">kept</i>');
+    expect(page).toContain('<i style="color:red">nested</i>');
+    expect(page).toContain('<i style="color:red">indented</i>');
+    expect(page).toContain('<i style="color:red">tilde</i>');
+    expect(page).toContain('``<b style="color:red">``');
+  });
+
+  it('keeps a semicolon that is part of a value', () => {
+    expect(page).toContain(
+      `<i style={{"background":"url(data:image/png;base64,AA)","content":"';'"}}>`
+    );
   });
 });
