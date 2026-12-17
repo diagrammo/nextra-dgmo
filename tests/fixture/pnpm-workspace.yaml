@@ -24,6 +24,8 @@ minimumReleaseAgeExclude:
 overrides:
   '@xmldom/xmldom@0.9': '^0.9.12'
   zod: 4.1.12
+  'minimatch@^10': '^11.0.11'
+  'katex@^0.16.0': '^0.18.2'
 
 # pnpm 12 prep (#2788): exact version exempt from `no-downgrade`, never a name. undici-types
 # 6.21.0 is the last 6.x (@types/node 22 line); newer majors exist, so nothing newer fits.

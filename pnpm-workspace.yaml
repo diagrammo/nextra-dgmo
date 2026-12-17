@@ -68,3 +68,5 @@ allowBuilds:
 # (diagrammo/diagrammo#3131). Drop a line once its parent asks for a fixed one.
 overrides:
   '@xmldom/xmldom@0.9': '^0.9.12'
+  'minimatch@^10': '^11.0.11'
+  'katex@^0.16.0': '^0.18.2'
