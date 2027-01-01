@@ -118,7 +118,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "depcheck": "^1.4.7",
     "eslint": "^10.17.0",
-    "jscpd": "^5.4.4",
+    "jscpd": "^5.5.0",
     "knip": "6.48.0",
     "next": "^16.5.3",
     "nextra": "^4.0.0",
@@ -126,7 +126,7 @@
     "react": "^19.3.1",
     "tsup": "^9.0.0",
     "typescript": "^6.0.2",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   }
 }
