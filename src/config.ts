@@ -74,8 +74,10 @@ export function withDgmo(
   noticeFoldClientRequired(dgmoOptions);
   const remarkInstance: RemarkPlugin = [remarkDgmo, dgmoOptions];
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const mdxOptions = (nextraConfig['mdxOptions'] ?? {}) as Record<string, any>;
+  const mdxOptions = (nextraConfig['mdxOptions'] ?? {}) as {
+    remarkPlugins?: RemarkPluginsField;
+    [key: string]: unknown;
+  };
   const existing = mdxOptions['remarkPlugins'];
 
   // Already wired — bail early. Identity match doesn't survive across
@@ -87,7 +89,7 @@ export function withDgmo(
 
   let remarkPlugins: RemarkPluginsField;
   if (typeof existing === 'function') {
-    const userFn = existing as RemarkPluginsFn;
+    const userFn = existing;
     remarkPlugins = (defaults: RemarkPluginsArray) => {
       const next = userFn(defaults);
       const arr: RemarkPluginsArray = Array.isArray(next) ? [...next] : [];
